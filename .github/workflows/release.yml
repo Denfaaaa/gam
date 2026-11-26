@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pack gammaboost .hmod
+        run: |
+          mkdir -p staging dist
+          cp horizon-mod.toml Cargo.toml LICENSE README.md staging/
+          cp -r src assets staging/
+          cd staging
+          zip -X -r ../dist/gammaboost-1.0.0.hmod horizon-mod.toml Cargo.toml LICENSE README.md src assets
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" dist/gammaboost-1.0.0.hmod \
+            --title "Gamma Boost 1.0.0" \
+            --notes "Mod natif Horizon : boost de gamma 1500 % (touche G). Glissez le .hmod dans la page Mods du launcher, puis Settings > Game > Native mods > Build."
