@@ -23,13 +23,13 @@ cargo horizon-mod check
 horizon-launcher native-build . --instance "<instance>" --trust-native-code
 ```
 
-Ou glissez `dist/gammaboost-1.0.0.hmod` dans la page **Mods** du launcher, puis
+Ou glissez `dist/gammaboost-1.0.1.hmod` dans la page **Mods** du launcher, puis
 **Settings > Game > Native mods > Build**.
 
 ## Compatibilité
 
-Épinglé à Horizon Nightly `2026-11-20`
-(`0a875da91dbb0fdcb7ba8c42c11341aa229af51a`) et `horizon-mixins`
+Épinglé à Horizon Nightly `2026-11-22`
+(`f1bb66f353cf67f2aa4665293fc75c8d91186fc7`) et `horizon-mixins`
 `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`. Utilise uniquement les points d'accroche
 officiels (hooks 1), donc il continue de compiler sur les versions suivantes tant que ces
 hooks existent.
